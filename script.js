@@ -7,10 +7,21 @@ const els = {
   language: document.getElementById('filter-language'),
   reset: document.getElementById('reset-filters'),
   catalog: document.getElementById('catalog'),
-  counter: document.getElementById('counter'),
-  tabNotes: document.getElementById('tab-notes'),
-  tabComposers: document.getElementById('tab-composers')
+  counter: document.getElementById('counter')
 };
+
+// Создаём вкладки автоматически, если их нет
+const header = document.querySelector('header');
+const tabsDiv = document.createElement('div');
+tabsDiv.className = 'tabs';
+tabsDiv.innerHTML = `
+  <button id="tab-notes" class="tab active">Ноты</button>
+  <button id="tab-composers" class="tab">Композиторы</button>
+`;
+header.insertAdjacentElement('afterend', tabsDiv);
+
+const tabNotes = document.getElementById('tab-notes');
+const tabComposers = document.getElementById('tab-composers');
 
 fetch('data.json')
   .then(r => r.json())
@@ -92,9 +103,9 @@ els.reset.addEventListener('click', () => {
   applyFilters();
 });
 
-els.tabNotes.addEventListener('click', () => {
-  els.tabNotes.classList.add('active');
-  els.tabComposers.classList.remove('active');
+tabNotes.addEventListener('click', () => {
+  tabNotes.classList.add('active');
+  tabComposers.classList.remove('active');
   els.search.style.display = 'block';
   els.voicing.style.display = 'block';
   els.language.style.display = 'block';
@@ -102,9 +113,9 @@ els.tabNotes.addEventListener('click', () => {
   applyFilters();
 });
 
-els.tabComposers.addEventListener('click', () => {
-  els.tabComposers.classList.add('active');
-  els.tabNotes.classList.remove('active');
+tabComposers.addEventListener('click', () => {
+  tabComposers.classList.add('active');
+  tabNotes.classList.remove('active');
   els.search.style.display = 'none';
   els.voicing.style.display = 'none';
   els.language.style.display = 'none';
