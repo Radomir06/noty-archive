@@ -10,16 +10,6 @@ const els = {
   counter: document.getElementById('counter')
 };
 
-// Вкладки
-const header = document.querySelector('header');
-const tabsDiv = document.createElement('div');
-tabsDiv.className = 'tabs';
-tabsDiv.innerHTML = `
-  <button id="tab-notes" class="tab active">Ноты</button>
-  <button id="tab-composers" class="tab">Композиторы</button>
-`;
-header.insertAdjacentElement('afterend', tabsDiv);
-
 const tabNotes = document.getElementById('tab-notes');
 const tabComposers = document.getElementById('tab-composers');
 
