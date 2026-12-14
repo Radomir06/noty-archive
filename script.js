@@ -1,35 +1,73 @@
-let notes = [];
+let allNotes = [];
+
+const els = {
+  search: document.getElementById('search'),
+  voicing: document.getElementById('filter-voicing'),
+  language: document.getElementById('filter-language'),
+  reset: document.getElementById('reset-filters'),
+  catalog: document.getElementById('catalog'),
+  counter: document.getElementById('counter')
+};
 
 fetch('data.json')
   .then(r => r.json())
   .then(data => {
-    notes = data;
-    showNotes(notes);
+    allNotes = data;
+    applyFilters();
   });
 
-function showNotes(list) {
-  const catalog = document.getElementById('catalog');
-  const counter = document.getElementById('counter');
-  counter.textContent = 'Найдено произведений: ' + list.length;
-  catalog.innerHTML = '';
-  list.forEach(n => {
-    const div = document.createElement('div');
-    div.className = 'card';
-    div.innerHTML =
-      '<div class="cover">♪</div>' +
-      '<div class="body">' +
-      '<h3>' + (n.title || '') + '</h3>' +
-      '<p class="composer">' + (n.composer || '') + '</p>' +
-      '<div class="badges">' +
-      '<span class="badge voicing">' + (n.voicing || '') + '</span>' +
-      '<span class="badge">' + (n.language || '') + '</span>' +
-      '<span class="badge">' + (n.genre || '') + '</span>' +
-      '</div>' +
-      '<div class="actions">' +
-      '<a class="btn-open" href="' + (n.file || '#') + '" target="_blank">Открыть</a>' +
-      '<a class="btn-download" href="' + (n.file || '#') + '" download>Скачать</a>' +
-      '</div>' +
-      '</div>';
-    catalog.appendChild(div);
+function applyFilters() {
+  const q = els.search.value.toLowerCase().trim();
+  const voicing = els.voicing.value;
+  const language = els.language.value;
+
+  const filtered = allNotes.filter(n => {
+    const matchesQuery = !q ||
+      (n.title || '').toLowerCase().includes(q) ||
+      (n.composer || '').toLowerCase().includes(q);
+    return matchesQuery &&
+      (!voicing || n.voicing === voicing) &&
+      (!language || n.language === language);
   });
+
+  render(filtered);
 }
+
+function render(notes) {
+  els.counter.textContent = 'Найдено произведений: ' + notes.length;
+
+  if (notes.length === 0) {
+    els.catalog.innerHTML = '<div class="empty">Ничего не найдено.</div>';
+    return;
+  }
+
+  els.catalog.innerHTML = notes.map(n => `
+    <div class="card">
+      <div class="cover">♪</div>
+      <div class="body">
+        <h3>${n.title || ''}</h3>
+        <p class="composer">${n.composer || ''}</p>
+        <div class="badges">
+          <span class="badge voicing">${n.voicing || ''}</span>
+          <span class="badge">${n.language || ''}</span>
+          <span class="badge">${n.genre || ''}</span>
+        </div>
+        <div class="actions">
+          <a class="btn-open" href="${n.file || '#'}" target="_blank">Открыть</a>
+          <a class="btn-download" href="${n.file || '#'}" download>Скачать</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+els.search.addEventListener('input', applyFilters);
+els.voicing.addEventListener('change', applyFilters);
+els.language.addEventListener('change', applyFilters);
+
+els.reset.addEventListener('click', () => {
+  els.search.value = '';
+  els.voicing.value = '';
+  els.language.value = '';
+  applyFilters();
+});
