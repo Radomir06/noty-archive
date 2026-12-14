@@ -10,7 +10,7 @@ const els = {
   counter: document.getElementById('counter')
 };
 
-// Создаём вкладки автоматически, если их нет
+// Вкладки
 const header = document.querySelector('header');
 const tabsDiv = document.createElement('div');
 tabsDiv.className = 'tabs';
@@ -34,6 +34,12 @@ fetch('composers.json')
   .then(r => r.json())
   .then(data => {
     allComposers = data;
+  })
+  .catch(() => {
+    allComposers = [
+      { name: "Валерий Гаврилин", years: "1939–1999", bio: "Русский композитор." },
+      { name: "Виктор Калинников", years: "1870–1927", bio: "Русский композитор и дирижёр." }
+    ];
   });
 
 function applyFilters() {
