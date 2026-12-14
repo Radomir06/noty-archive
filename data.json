@@ -7,5 +7,14 @@
     "language": "Русский",
     "genre": "Современная хоровая музыка",
     "file": "notes/gorod-spit.pdf"
+  },
+  {
+    "id": 2,
+    "title": "Кондор",
+    "composer": "Виктор Калинников",
+    "voicing": "SATB",
+    "language": "Русский",
+    "genre": "Классика",
+    "file": "notes/kondor.pdf"
   }
 ]
