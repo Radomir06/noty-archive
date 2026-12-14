@@ -49,12 +49,12 @@ function render() {
     <div class="card">
       <div class="cover">♪</div>
       <div class="body">
-        <h3>${escape(n.title)}</h3>
-        <p class="composer">${escape(n.composer)}</p>
+        <h3>${n.title}</h3>
+        <p class="composer">${n.composer}</p>
         <div class="badges">
-          <span class="badge voicing">${escape(n.voicing)}</span>
-          <span class="badge">${escape(n.language)}</span>
-          <span class="badge">${escape(n.genre)}</span>
+          <span class="badge voicing">${n.voicing}</span>
+          <span class="badge">${n.language}</span>
+          <span class="badge">${n.genre}</span>
         </div>
         <div class="actions">
           <a class="btn-open" href="${n.file}" target="_blank">Открыть</a>
