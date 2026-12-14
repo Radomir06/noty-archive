@@ -1,5 +1,5 @@
 let allNotes = [];
-let filteredNotes = [];
+let allComposers = [];
 
 const els = {
   search: document.getElementById('search'),
@@ -7,7 +7,9 @@ const els = {
   language: document.getElementById('filter-language'),
   reset: document.getElementById('reset-filters'),
   catalog: document.getElementById('catalog'),
-  counter: document.getElementById('counter')
+  counter: document.getElementById('counter'),
+  tabNotes: document.getElementById('tab-notes'),
+  tabComposers: document.getElementById('tab-composers')
 };
 
 fetch('data.json')
@@ -15,9 +17,12 @@ fetch('data.json')
   .then(data => {
     allNotes = data;
     applyFilters();
-  })
-  .catch(() => {
-    els.catalog.innerHTML = '<div class="empty">Не удалось загрузить каталог (data.json)</div>';
+  });
+
+fetch('composers.json')
+  .then(r => r.json())
+  .then(data => {
+    allComposers = data;
   });
 
 function applyFilters() {
@@ -25,7 +30,7 @@ function applyFilters() {
   const voicing = els.voicing.value;
   const language = els.language.value;
 
-  filteredNotes = allNotes.filter(n => {
+  const filtered = allNotes.filter(n => {
     const matchesQuery = !q ||
       (n.title || '').toLowerCase().includes(q) ||
       (n.composer || '').toLowerCase().includes(q);
@@ -34,50 +39,75 @@ function applyFilters() {
       (!language || n.language === language);
   });
 
-  render();
+  render(filtered);
 }
 
-function render() {
-  els.counter.textContent = `Найдено произведений: ${filteredNotes.length}`;
+function render(notes) {
+  els.counter.textContent = 'Найдено произведений: ' + notes.length;
 
-  if (filteredNotes.length === 0) {
+  if (notes.length === 0) {
     els.catalog.innerHTML = '<div class="empty">Ничего не найдено.</div>';
     return;
   }
 
-  els.catalog.innerHTML = filteredNotes.map(n => `
+  els.catalog.innerHTML = notes.map(n => `
     <div class="card">
       <div class="cover">♪</div>
       <div class="body">
-        <h3>${n.title}</h3>
-        <p class="composer">${n.composer}</p>
+        <h3>${n.title || ''}</h3>
+        <p class="composer">${n.composer || ''}</p>
         <div class="badges">
-          <span class="badge voicing">${n.voicing}</span>
-          <span class="badge">${n.language}</span>
-          <span class="badge">${n.genre}</span>
+          <span class="badge voicing">${n.voicing || ''}</span>
+          <span class="badge">${n.language || ''}</span>
+          <span class="badge">${n.genre || ''}</span>
         </div>
         <div class="actions">
-          <a class="btn-open" href="${n.file}" target="_blank">Открыть</a>
-          <a class="btn-download" href="${n.file}" download>Скачать</a>
+          <a class="btn-open" href="${n.file || '#'}" target="_blank">Открыть</a>
+          <a class="btn-download" href="${n.file || '#'}" download>Скачать</a>
         </div>
       </div>
     </div>
   `).join('');
 }
 
-function escape(str = '') {
-  return str.replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+function renderComposers() {
+  els.counter.textContent = 'Композиторов: ' + allComposers.length;
+  els.catalog.innerHTML = allComposers.map(c => `
+    <div class="composer-card">
+      <h3>${c.name || ''}</h3>
+      <p class="years">${c.years || ''}</p>
+      <p>${c.bio || ''}</p>
+    </div>
+  `).join('');
 }
 
 els.search.addEventListener('input', applyFilters);
-els.voicing.addEventListener('input', applyFilters);
-els.language.addEventListener('input', applyFilters);
+els.voicing.addEventListener('change', applyFilters);
+els.language.addEventListener('change', applyFilters);
 
 els.reset.addEventListener('click', () => {
   els.search.value = '';
   els.voicing.value = '';
   els.language.value = '';
   applyFilters();
+});
+
+els.tabNotes.addEventListener('click', () => {
+  els.tabNotes.classList.add('active');
+  els.tabComposers.classList.remove('active');
+  els.search.style.display = 'block';
+  els.voicing.style.display = 'block';
+  els.language.style.display = 'block';
+  els.reset.style.display = 'block';
+  applyFilters();
+});
+
+els.tabComposers.addEventListener('click', () => {
+  els.tabComposers.classList.add('active');
+  els.tabNotes.classList.remove('active');
+  els.search.style.display = 'none';
+  els.voicing.style.display = 'none';
+  els.language.style.display = 'none';
+  els.reset.style.display = 'none';
+  renderComposers();
 });
