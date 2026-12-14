@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Ave Maria",
+    "composer": "Ф. Шуберт",
+    "voicing": "SATB",
+    "language": "Латынь",
+    "genre": "Духовная музыка",
+    "file": "notes/ave-maria.pdf"
+  },
+  {
+    "id": 2,
+    "title": "Богородице Дево, радуйся",
+    "composer": "С. Рахманинов",
+    "voicing": "SATB",
+    "language": "Церковнославянский",
+    "genre": "Духовная музыка",
+    "file": "notes/bogorodice.pdf"
+  },
+  {
+    "id": 3,
+    "title": "Веники",
+    "composer": "Русская народная (обр. А. Свешникова)",
+    "voicing": "TTBB",
+    "language": "Русский",
+    "genre": "Народная песня",
+    "file": "notes/veniki.pdf"
+  },
+  {
+    "id": 4,
+    "title": "Попутная песня",
+    "composer": "М. Глинка",
+    "voicing": "SSAA",
+    "language": "Русский",
+    "genre": "Классика",
+    "file": "notes/poputnaya.pdf"
+  }
+]
