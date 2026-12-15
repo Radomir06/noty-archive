@@ -2,7 +2,7 @@
 
 body {
   font-family: 'Georgia', serif;
-  background: #f5f1ea;
+  background: linear-gradient(135deg, #f8f3e8 0%, #f0e8d8 50%, #e8dfc9 100%);
   color: #2c2c2c;
   padding: 20px;
   line-height: 1.5;
