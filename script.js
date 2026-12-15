@@ -1,4 +1,16 @@
 let allNotes = [];
+let allComposers = [
+  {
+    name: "Валерий Гаврилин",
+    years: "1939–1999",
+    bio: "Русский композитор, автор симфонической и хоровой музыки. Его произведения отличаются глубоким лиризмом и народными интонациями."
+  },
+  {
+    name: "Виктор Калинников",
+    years: "1870–1927",
+    bio: "Русский композитор и дирижёр, один из ярких представителей московской хоровой школы. Автор множества хоровых произведений, в том числе духовной музыки."
+  }
+];
 
 const els = {
   search: document.getElementById('search'),
@@ -64,6 +76,17 @@ function render(notes) {
   `).join('');
 }
 
+function renderComposers() {
+  els.counter.textContent = 'Композиторов: ' + allComposers.length;
+  els.catalog.innerHTML = allComposers.map(c => `
+    <div class="composer-card">
+      <h3>${c.name || ''}</h3>
+      <p class="years">${c.years || ''}</p>
+      <p>${c.bio || ''}</p>
+    </div>
+  `).join('');
+}
+
 els.search.addEventListener('input', applyFilters);
 els.voicing.addEventListener('change', applyFilters);
 els.language.addEventListener('change', applyFilters);
@@ -78,9 +101,19 @@ els.reset.addEventListener('click', () => {
 tabNotes.addEventListener('click', () => {
   tabNotes.classList.add('active');
   tabComposers.classList.remove('active');
+  els.search.style.display = 'block';
+  els.voicing.style.display = 'block';
+  els.language.style.display = 'block';
+  els.reset.style.display = 'block';
+  applyFilters();
 });
 
 tabComposers.addEventListener('click', () => {
   tabComposers.classList.add('active');
   tabNotes.classList.remove('active');
+  els.search.style.display = 'none';
+  els.voicing.style.display = 'none';
+  els.language.style.display = 'none';
+  els.reset.style.display = 'none';
+  renderComposers();
 });
