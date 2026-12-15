@@ -39,7 +39,7 @@ function showNotes(notes) {
       '<div class="cover">♪</div>' +
       '<div class="body">' +
       '<h3>' + (n.title || '') + '</h3>' +
-      '<p class="composer">' + (n.composer || '') + '</p>' +
+      '<p class="composer"><a href="#" class="composer-link" data-name="' + (n.composer || '') + '">' + (n.composer || '') + '</a></p>' +
       '<div class="badges">' +
       '<span class="badge voicing">' + (n.voicing || '') + '</span>' +
       '<span class="badge">' + (n.language || '') + '</span>' +
@@ -112,4 +112,19 @@ tabComposers.addEventListener('click', () => {
   language.style.display = 'none';
   reset.style.display = 'none';
   showComposers();
+});
+
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('composer-link')) {
+    e.preventDefault();
+    var name = e.target.getAttribute('data-name');
+    search.value = name;
+    tabNotes.classList.add('active');
+    tabComposers.classList.remove('active');
+    search.style.display = 'block';
+    voicing.style.display = 'block';
+    language.style.display = 'block';
+    reset.style.display = 'block';
+    applyFilters();
+  }
 });
