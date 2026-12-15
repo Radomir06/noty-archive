@@ -1,26 +1,12 @@
 let allNotes = [];
-let allComposers = [
-  {
-    name: "Валерий Гаврилин",
-    years: "1939–1999",
-    bio: "Русский композитор, автор симфонической и хоровой музыки. Его произведения отличаются глубоким лиризмом и народными интонациями."
-  },
-  {
-    name: "Виктор Калинников",
-    years: "1870–1927",
-    bio: "Русский композитор и дирижёр, один из ярких представителей московской хоровой школы. Автор множества хоровых произведений, в том числе духовной музыки."
-  }
-];
+let allComposers = [];
 
-const els = {
-  search: document.getElementById('search'),
-  voicing: document.getElementById('filter-voicing'),
-  language: document.getElementById('filter-language'),
-  reset: document.getElementById('reset-filters'),
-  catalog: document.getElementById('catalog'),
-  counter: document.getElementById('counter')
-};
-
+const search = document.getElementById('search');
+const voicing = document.getElementById('filter-voicing');
+const language = document.getElementById('filter-language');
+const reset = document.getElementById('reset-filters');
+const catalog = document.getElementById('catalog');
+const counter = document.getElementById('counter');
 const tabNotes = document.getElementById('tab-notes');
 const tabComposers = document.getElementById('tab-composers');
 
@@ -28,92 +14,102 @@ fetch('data.json')
   .then(r => r.json())
   .then(data => {
     allNotes = data;
-    applyFilters();
+    showNotes(allNotes);
   });
+
+fetch('composers.json')
+  .then(r => r.json())
+  .then(data => {
+    allComposers = data;
+  })
+  .catch(() => {
+    allComposers = [
+      { name: "Валерий Гаврилин", years: "1939–1999", bio: "Русский композитор." },
+      { name: "Виктор Калинников", years: "1870–1927", bio: "Русский композитор и дирижёр." }
+    ];
+  });
+
+function showNotes(notes) {
+  counter.textContent = 'Найдено произведений: ' + notes.length;
+  catalog.innerHTML = '';
+  notes.forEach(n => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="cover">♪</div>' +
+      '<div class="body">' +
+      '<h3>' + (n.title || '') + '</h3>' +
+      '<p class="composer">' + (n.composer || '') + '</p>' +
+      '<div class="badges">' +
+      '<span class="badge voicing">' + (n.voicing || '') + '</span>' +
+      '<span class="badge">' + (n.language || '') + '</span>' +
+      '<span class="badge">' + (n.genre || '') + '</span>' +
+      '</div>' +
+      '<div class="actions">' +
+      '<a class="btn-open" href="' + (n.file || '#') + '" target="_blank">Открыть</a>' +
+      '<a class="btn-download" href="' + (n.file || '#') + '" download>Скачать</a>' +
+      '</div>' +
+      '</div>';
+    catalog.appendChild(card);
+  });
+}
+
+function showComposers() {
+  counter.textContent = 'Композиторов: ' + allComposers.length;
+  catalog.innerHTML = '';
+  allComposers.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'composer-card';
+    card.innerHTML =
+      '<h3>' + (c.name || '') + '</h3>' +
+      '<p class="years">' + (c.years || '') + '</p>' +
+      '<p>' + (c.bio || '') + '</p>';
+    catalog.appendChild(card);
+  });
+}
 
 function applyFilters() {
-  const q = els.search.value.toLowerCase().trim();
-  const voicing = els.voicing.value;
-  const language = els.language.value;
-
+  const q = search.value.toLowerCase().trim();
+  const v = voicing.value;
+  const l = language.value;
   const filtered = allNotes.filter(n => {
-    const matchesQuery = !q ||
+    const matchText = !q ||
       (n.title || '').toLowerCase().includes(q) ||
       (n.composer || '').toLowerCase().includes(q);
-    return matchesQuery &&
-      (!voicing || n.voicing === voicing) &&
-      (!language || n.language === language);
+    return matchText &&
+      (!v || n.voicing === v) &&
+      (!l || n.language === l);
   });
-
-  render(filtered);
+  showNotes(filtered);
 }
 
-function render(notes) {
-  els.counter.textContent = 'Найдено произведений: ' + notes.length;
+search.addEventListener('input', applyFilters);
+voicing.addEventListener('change', applyFilters);
+language.addEventListener('change', applyFilters);
 
-  if (notes.length === 0) {
-    els.catalog.innerHTML = '<div class="empty">Ничего не найдено.</div>';
-    return;
-  }
-
-  els.catalog.innerHTML = notes.map(n => `
-    <div class="card">
-      <div class="cover">♪</div>
-      <div class="body">
-        <h3>${n.title || ''}</h3>
-        <p class="composer">${n.composer || ''}</p>
-        <div class="badges">
-          <span class="badge voicing">${n.voicing || ''}</span>
-          <span class="badge">${n.language || ''}</span>
-          <span class="badge">${n.genre || ''}</span>
-        </div>
-        <div class="actions">
-          <a class="btn-open" href="${n.file || '#'}" target="_blank">Открыть</a>
-          <a class="btn-download" href="${n.file || '#'}" download>Скачать</a>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderComposers() {
-  els.counter.textContent = 'Композиторов: ' + allComposers.length;
-  els.catalog.innerHTML = allComposers.map(c => `
-    <div class="composer-card">
-      <h3>${c.name || ''}</h3>
-      <p class="years">${c.years || ''}</p>
-      <p>${c.bio || ''}</p>
-    </div>
-  `).join('');
-}
-
-els.search.addEventListener('input', applyFilters);
-els.voicing.addEventListener('change', applyFilters);
-els.language.addEventListener('change', applyFilters);
-
-els.reset.addEventListener('click', () => {
-  els.search.value = '';
-  els.voicing.value = '';
-  els.language.value = '';
+reset.addEventListener('click', () => {
+  search.value = '';
+  voicing.value = '';
+  language.value = '';
   applyFilters();
 });
 
 tabNotes.addEventListener('click', () => {
   tabNotes.classList.add('active');
   tabComposers.classList.remove('active');
-  els.search.style.display = 'block';
-  els.voicing.style.display = 'block';
-  els.language.style.display = 'block';
-  els.reset.style.display = 'block';
+  search.style.display = 'block';
+  voicing.style.display = 'block';
+  language.style.display = 'block';
+  reset.style.display = 'block';
   applyFilters();
 });
 
 tabComposers.addEventListener('click', () => {
   tabComposers.classList.add('active');
   tabNotes.classList.remove('active');
-  els.search.style.display = 'none';
-  els.voicing.style.display = 'none';
-  els.language.style.display = 'none';
-  els.reset.style.display = 'none';
-  renderComposers();
+  search.style.display = 'none';
+  voicing.style.display = 'none';
+  language.style.display = 'none';
+  reset.style.display = 'none';
+  showComposers();
 });
