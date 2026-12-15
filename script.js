@@ -9,6 +9,9 @@ const els = {
   counter: document.getElementById('counter')
 };
 
+const tabNotes = document.getElementById('tab-notes');
+const tabComposers = document.getElementById('tab-composers');
+
 fetch('data.json')
   .then(r => r.json())
   .then(data => {
@@ -70,4 +73,14 @@ els.reset.addEventListener('click', () => {
   els.voicing.value = '';
   els.language.value = '';
   applyFilters();
+});
+
+tabNotes.addEventListener('click', () => {
+  tabNotes.classList.add('active');
+  tabComposers.classList.remove('active');
+});
+
+tabComposers.addEventListener('click', () => {
+  tabComposers.classList.add('active');
+  tabNotes.classList.remove('active');
 });
