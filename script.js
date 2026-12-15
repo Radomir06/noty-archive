@@ -128,3 +128,15 @@ document.addEventListener('click', function(e) {
     applyFilters();
   }
 });
+
+.composer-link {
+  color: #8b7355;
+  text-decoration: none;
+  border-bottom: 1px dashed #c9b89a;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.composer-link:hover {
+  color: #8b4513;
+  border-bottom-color: #8b4513;
+}
