@@ -43,7 +43,7 @@ function showNotes(notes) {
       '<span class="badge">' + (n.genre || '') + '</span>' +
       '</div>' +
       '<div class="actions">' +
-      '<a class="btn-open" href="' + (n.file || '#') + '" target="_blank">Открыть</a>' +
+      '<a class="btn-open" href="' + (n.file || '#') + '">Открыть</a>' +
       '<a class="btn-download" href="' + (n.file || '#') + '" download>Скачать</a>' +
       '</div>' +
       '</div>';
