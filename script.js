@@ -33,7 +33,7 @@ function showNotes(notes) {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
-      '<div class="cover">♪</div>' +
+      '<div class="cover">' + (n.composerPhoto ? '<img src="' + n.composerPhoto + '" alt="' + (n.composer || '') + '" class="cover-photo">' : '♪') + '</div>' +
       '<div class="body">' +
       '<h3>' + (n.title || '') + '</h3>' +
       '<p class="composer"><a href="#" class="composer-link" data-name="' + (n.composer || '') + '">' + (n.composer || '') + '</a></p>' +
