@@ -18,5 +18,15 @@
     "language": "Русский",
     "genre": "Современная хоровая музыка",
     "file": "notes/pushkinskiy-venok.pdf"
+  },
+  {
+    "id": 3,
+    "title": "Кондор",
+    "composer": "Виктор Калинников",
+    "composerPhoto": "Photos/kalinnikov.jpg",
+    "voicing": "SATB",
+    "language": "Русский",
+    "genre": "Классика",
+    "file": "notes/kondor.pdf"
   }
 ]
