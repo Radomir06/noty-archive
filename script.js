@@ -27,8 +27,12 @@ async function loadData() {
   showNotes(allNotes);
 }
 
-function fileUrl(path) {
+function noteFileUrl(path) {
   return SUPABASE_URL + '/storage/v1/object/public/files/' + path;
+}
+
+function photoUrl(path) {
+  return path || '';
 }
 
 function showNotes(notes) {
@@ -38,7 +42,7 @@ function showNotes(notes) {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
-      '<div class="cover">' + (n.composer_photo ? '<img src="' + fileUrl(n.composer_photo) + '" alt="' + (n.composer || '') + '" class="cover-photo">' : '♪') + '</div>' +
+      '<div class="cover">' + (n.composer_photo ? '<img src="' + photoUrl(n.composer_photo) + '" alt="' + (n.composer || '') + '" class="cover-photo">' : '♪') + '</div>' +
       '<div class="body">' +
       '<h3>' + (n.title || '') + '</h3>' +
       '<p class="composer"><a href="#" class="composer-link" data-name="' + (n.composer || '') + '">' + (n.composer || '') + '</a></p>' +
@@ -48,8 +52,8 @@ function showNotes(notes) {
       '<span class="badge">' + (n.genre || '') + '</span>' +
       '</div>' +
       '<div class="actions">' +
-      '<a class="btn-open" href="' + fileUrl(n.file_path) + '" target="_blank">Открыть</a>' +
-      '<a class="btn-download" href="' + fileUrl(n.file_path) + '" download>Скачать</a>' +
+      '<a class="btn-open" href="' + noteFileUrl(n.file_path) + '" target="_blank">Открыть</a>' +
+      '<a class="btn-download" href="' + noteFileUrl(n.file_path) + '" download>Скачать</a>' +
       '</div>' +
       '</div>';
     catalog.appendChild(card);
