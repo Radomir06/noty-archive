@@ -48,5 +48,25 @@
     "language": "Латынь",
     "genre": "Классицизм",
     "file": "notes/nelson-messa.pdf"
+  },
+  {
+    "id": 6,
+    "title": "Соловушка",
+    "composer": "Пётр Чайковский",
+    "composerPhoto": "Photos/chaikovsky.jpg",
+    "voicing": "SATB",
+    "language": "Русский",
+    "genre": "Классика",
+    "file": "notes/solovushko.pdf"
+  },
+  {
+    "id": 7,
+    "title": "Ночевала тучка золотая",
+    "composer": "Пётр Чайковский",
+    "composerPhoto": "Photos/chaikovsky.jpg",
+    "voicing": "SATB",
+    "language": "Русский",
+    "genre": "Классика",
+    "file": "notes/tuchka-zolotaya.pdf"
   }
 ]
