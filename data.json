@@ -38,5 +38,15 @@
     "language": "Русский",
     "genre": "Современная хоровая музыка",
     "file": "notes/vecherom-sinim.pdf"
+  },
+  {
+    "id": 5,
+    "title": "Нельсон-месса",
+    "composer": "Йозеф Гайдн'",
+    "composerPhoto": "Photos/haydn.jpg",
+    "voicing": "SATB",
+    "language": "Латынь",
+    "genre": "классицизм",
+    "file": "notes/nelson-messa.pdf"
   }
 ]
