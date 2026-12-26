@@ -8,5 +8,15 @@
     "language": "Русский",
     "genre": "Современная хоровая музыка",
     "file": "notes/gorod-spit.pdf"
+  },
+  {
+    "id": 2,
+    "title": "Пушкинский венок",
+    "composer": "Георгий Свиридов",
+    "composerPhoto": "Photos/sviridov.jpg",
+    "voicing": "SATB",
+    "language": "Русский",
+    "genre": "Современная хоровая музыка",
+    "file": "notes/pushkinskiy-venok.pdf"
   }
 ]
