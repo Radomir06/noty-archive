@@ -42,11 +42,11 @@
   {
     "id": 5,
     "title": "Нельсон-месса",
-    "composer": "Йозеф Гайдн'",
+    "composer": "Йозеф Гайдн",
     "composerPhoto": "Photos/haydn.jpg",
     "voicing": "SATB",
     "language": "Латынь",
-    "genre": "классицизм",
+    "genre": "Классицизм",
     "file": "notes/nelson-messa.pdf"
   }
 ]
