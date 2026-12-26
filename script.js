@@ -1,6 +1,3 @@
-const SUPABASE_URL = 'https://siftrhqbaaespyioapja.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_gp4TDqv7_FYhrweHB-uS5Q_bZuMSGkY';
-
 let allNotes = [];
 let allComposers = [];
 
@@ -13,27 +10,21 @@ const counter = document.getElementById('counter');
 const tabNotes = document.getElementById('tab-notes');
 const tabComposers = document.getElementById('tab-composers');
 
-async function loadData() {
-  const notesRes = await fetch(SUPABASE_URL + '/rest/v1/notes?select=*', {
-    headers: { apikey: SUPABASE_KEY }
+fetch('data.json')
+  .then(r => r.json())
+  .then(data => {
+    allNotes = data;
+    showNotes(allNotes);
   });
-  allNotes = await notesRes.json();
 
-  const compRes = await fetch(SUPABASE_URL + '/rest/v1/composers?select=*', {
-    headers: { apikey: SUPABASE_KEY }
+fetch('composers.json')
+  .then(r => r.json())
+  .then(data => {
+    allComposers = data;
+  })
+  .catch(() => {
+    allComposers = [];
   });
-  allComposers = await compRes.json();
-
-  showNotes(allNotes);
-}
-
-function noteFileUrl(path) {
-  return SUPABASE_URL + '/storage/v1/object/public/files/' + path;
-}
-
-function photoUrl(path) {
-  return path || '';
-}
 
 function showNotes(notes) {
   counter.textContent = 'Найдено произведений: ' + notes.length;
@@ -42,7 +33,7 @@ function showNotes(notes) {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
-      '<div class="cover">' + (n.composer_photo ? '<img src="' + photoUrl(n.composer_photo) + '" alt="' + (n.composer || '') + '" class="cover-photo">' : '♪') + '</div>' +
+      '<div class="cover">' + (n.composerPhoto ? '<img src="' + n.composerPhoto + '" alt="' + (n.composer || '') + '" class="cover-photo">' : '♪') + '</div>' +
       '<div class="body">' +
       '<h3>' + (n.title || '') + '</h3>' +
       '<p class="composer"><a href="#" class="composer-link" data-name="' + (n.composer || '') + '">' + (n.composer || '') + '</a></p>' +
@@ -52,8 +43,8 @@ function showNotes(notes) {
       '<span class="badge">' + (n.genre || '') + '</span>' +
       '</div>' +
       '<div class="actions">' +
-      '<a class="btn-open" href="' + noteFileUrl(n.file_path) + '" target="_blank">Открыть</a>' +
-      '<a class="btn-download" href="' + noteFileUrl(n.file_path) + '" download>Скачать</a>' +
+      '<a class="btn-open" href="' + (n.file || '#') + '">Открыть</a>' +
+      '<a class="btn-download" href="' + (n.file || '#') + '" download>Скачать</a>' +
       '</div>' +
       '</div>';
     catalog.appendChild(card);
@@ -134,5 +125,3 @@ document.addEventListener('click', function(e) {
     applyFilters();
   }
 });
-
-loadData();
