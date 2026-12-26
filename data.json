@@ -28,5 +28,15 @@
     "language": "Русский",
     "genre": "Классика",
     "file": "notes/kondor.pdf"
+  },
+  {
+    "id": 4,
+    "title": "Вечером синим",
+    "composer": "Георгий Свиридов",
+    "composerPhoto": "Photos/sviridov.jpg",
+    "voicing": "SATB",
+    "language": "Русский",
+    "genre": "Современная хоровая музыка",
+    "file": "notes/vecherom-sinim.pdf"
   }
 ]
