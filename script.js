@@ -1,6 +1,6 @@
 let allNotes = [];
 let allComposers = [];
-let currentType = 'хор';
+let currentType = 'all';
 
 const search = document.getElementById('search');
 const voicing = document.getElementById('filter-voicing');
@@ -74,7 +74,8 @@ function applyFilters() {
   const v = voicing.value;
   const l = language.value;
   const filtered = allNotes.filter(n => {
-    const typeMatch = currentType === 'вокал' ? (n.type === 'вокал') : (n.type !== 'вокал');
+    const typeMatch = currentType === 'all' ? true :
+      (currentType === 'вокал' ? n.type === 'вокал' : n.type !== 'вокал');
     const matchText = !q ||
       (n.title || '').toLowerCase().includes(q) ||
       (n.composer || '').toLowerCase().includes(q);
@@ -119,16 +120,26 @@ tabComposers.addEventListener('click', () => {
 });
 
 typeChoir.addEventListener('click', () => {
-  currentType = 'хор';
-  typeChoir.classList.add('active');
-  typeVocal.classList.remove('active');
+  if (currentType === 'хор') {
+    currentType = 'all';
+    typeChoir.classList.remove('active');
+  } else {
+    currentType = 'хор';
+    typeChoir.classList.add('active');
+    typeVocal.classList.remove('active');
+  }
   applyFilters();
 });
 
 typeVocal.addEventListener('click', () => {
-  currentType = 'вокал';
-  typeVocal.classList.add('active');
-  typeChoir.classList.remove('active');
+  if (currentType === 'вокал') {
+    currentType = 'all';
+    typeVocal.classList.remove('active');
+  } else {
+    currentType = 'вокал';
+    typeVocal.classList.add('active');
+    typeChoir.classList.remove('active');
+  }
   applyFilters();
 });
 
