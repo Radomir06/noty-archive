@@ -58,5 +58,15 @@
     "language": "Русский",
     "genre": "Современная хоровая музыка",
     "file": "notes/venok-sviridovu.pdf"
+  },
+  {
+    "id": 7,
+    "title": "Ворон к ворону летит",
+    "composer": "Павел Рукин",
+    "composerPhoto": "",
+    "voicing": "SATB",
+    "language": "Русский",
+    "genre": "Современная хоровая музыка",
+    "file": "notes/voron-k-voronu.pdf"
   }
 ]
