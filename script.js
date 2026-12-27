@@ -1,5 +1,6 @@
 let allNotes = [];
 let allComposers = [];
+let currentType = 'хор';
 
 const search = document.getElementById('search');
 const voicing = document.getElementById('filter-voicing');
@@ -9,12 +10,15 @@ const catalog = document.getElementById('catalog');
 const counter = document.getElementById('counter');
 const tabNotes = document.getElementById('tab-notes');
 const tabComposers = document.getElementById('tab-composers');
+const typeSwitch = document.getElementById('type-switch');
+const typeChoir = document.getElementById('type-choir');
+const typeVocal = document.getElementById('type-vocal');
 
 fetch('data.json')
   .then(r => r.json())
   .then(data => {
     allNotes = data;
-    showNotes(allNotes);
+    applyFilters();
   });
 
 fetch('composers.json')
@@ -70,10 +74,11 @@ function applyFilters() {
   const v = voicing.value;
   const l = language.value;
   const filtered = allNotes.filter(n => {
+    const typeMatch = currentType === 'вокал' ? (n.type === 'вокал') : (n.type !== 'вокал');
     const matchText = !q ||
       (n.title || '').toLowerCase().includes(q) ||
       (n.composer || '').toLowerCase().includes(q);
-    return matchText &&
+    return typeMatch && matchText &&
       (!v || n.voicing === v) &&
       (!l || n.language === l);
   });
@@ -94,6 +99,7 @@ reset.addEventListener('click', () => {
 tabNotes.addEventListener('click', () => {
   tabNotes.classList.add('active');
   tabComposers.classList.remove('active');
+  typeSwitch.style.display = 'flex';
   search.style.display = 'block';
   voicing.style.display = 'block';
   language.style.display = 'block';
@@ -104,11 +110,26 @@ tabNotes.addEventListener('click', () => {
 tabComposers.addEventListener('click', () => {
   tabComposers.classList.add('active');
   tabNotes.classList.remove('active');
+  typeSwitch.style.display = 'none';
   search.style.display = 'none';
   voicing.style.display = 'none';
   language.style.display = 'none';
   reset.style.display = 'none';
   showComposers();
+});
+
+typeChoir.addEventListener('click', () => {
+  currentType = 'хор';
+  typeChoir.classList.add('active');
+  typeVocal.classList.remove('active');
+  applyFilters();
+});
+
+typeVocal.addEventListener('click', () => {
+  currentType = 'вокал';
+  typeVocal.classList.add('active');
+  typeChoir.classList.remove('active');
+  applyFilters();
 });
 
 document.addEventListener('click', function(e) {
@@ -118,6 +139,7 @@ document.addEventListener('click', function(e) {
     search.value = name;
     tabNotes.classList.add('active');
     tabComposers.classList.remove('active');
+    typeSwitch.style.display = 'flex';
     search.style.display = 'block';
     voicing.style.display = 'block';
     language.style.display = 'block';
